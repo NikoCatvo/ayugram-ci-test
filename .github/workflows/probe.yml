@@ -1,0 +1,13 @@
+name: probe-runners
+on:
+  push:
+    branches: [main]
+jobs:
+  intel:
+    runs-on: macos-15-intel
+    steps:
+      - run: sw_vers; uname -m
+  arm:
+    runs-on: macos-15
+    steps:
+      - run: sw_vers; uname -m; arch -x86_64 /usr/bin/true && echo ROSETTA_OK || echo NO_ROSETTA
